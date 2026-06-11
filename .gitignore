@@ -1,0 +1,101 @@
+# 源码(被排除)
+# 决策 D18:源码 vs 产出 严格分离
+src/
+
+# Session State 目录(工作区私有,跨设备不同)
+# 决策 D14:不进 git
+.session-state/
+
+# .skills/ 系统管理(不进 git)
+.skills/
+
+# .mavis/ 系统目录(不进 git)
+.mavis/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Node / npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+.pnp.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Rust
+target/
+**/target/
+**/Cargo.lock
+
+# Bun
+bun.lockb
+
+# Build outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Large archives / downloads
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.zip
+*.tgz
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# OS
+.Trashes
+.fseventsd
+.Spotlight-V100
+
+# Lock files (rebuildable)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# Agent-specific (不 commit)
+.openclaw/
+.claude/
+.qwen/
+
+# Nested git 内部(避免外层误识别)
+**/.git/

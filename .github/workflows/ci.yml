@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check report files exist
+        run: |
+          if [ ! -d "reports" ]; then
+            echo "::error::reports/ directory not found"
+            exit 1
+          fi
+          count=$(find reports -name "*.md" -type f | wc -l)
+          echo "Found $count markdown reports"
+          if [ "$count" -lt 50 ]; then
+            echo "::error::Expected at least 50 reports, found $count"
+            exit 1
+          fi
+
+      - name: Check README
+        run: |
+          if [ ! -f "reports/README.md" ]; then
+            echo "::error::reports/README.md not found"
+            exit 1
+          fi
+
+      - name: Validate report files
+        run: |
+          # 简单验证:每个 .md 不为空
+          for f in $(find reports -name "*.md" -type f); do
+            if [ ! -s "$f" ]; then
+              echo "::error::$f is empty"
+              exit 1
+            fi
+          done
+          echo "All reports validated"
+
+  check-gitignore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify src/ is gitignored
+        run: |
+          if ! grep -q "^src/$" .gitignore; then
+            echo "::error::src/ not in .gitignore"
+            exit 1
+          fi
+          echo "src/ is properly gitignored"
+
+      - name: Verify session-state is gitignored
+        run: |
+          if ! grep -q "session-state" .gitignore; then
+            echo "::error::.session-state not in .gitignore"
+            exit 1
+          fi
+          echo ".session-state is properly gitignored"
